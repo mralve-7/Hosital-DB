@@ -1,0 +1,22 @@
+CREATE DATABASE IF NOT EXISTS hospital_db;
+USE hospital_db;
+
+CREATE TABLE IF NOT EXISTS Users (
+    User_ID INT PRIMARY KEY AUTO_INCREMENT,
+    Username VARCHAR(50) NOT NULL UNIQUE,
+    Email VARCHAR(100) NOT NULL UNIQUE,
+    Password_Hash VARCHAR(255) NOT NULL,
+    Created_At TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS Patient (
+    Patient_ID INT PRIMARY KEY AUTO_INCREMENT,
+    Full_Name VARCHAR(100) NOT NULL,
+    Gender ENUM('Male','Female','Other') NOT NULL,
+    Date_Of_Birth DATE NOT NULL,
+    Blood_Group ENUM('A+','A-','B+','B-','AB+','AB-','O+','O-'),
+    Address VARCHAR(200),
+    Phone VARCHAR(15) NOT NULL,
+    Emergency_Contact VARCHAR(15),
+    Registration_Date DATE NOT NULL
+);
